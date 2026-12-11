@@ -3,7 +3,12 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\MasterDataRequest;
+use App\Models\Crop;
+use App\Models\CropVariety;
 use App\Models\Farm;
+use App\Models\Field;
+use App\Models\Pasture;
+use App\Models\Season;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
@@ -239,7 +244,7 @@ abstract class MasterDataWebController extends Controller
             }
 
             if (($field['type'] ?? null) === 'crop') {
-                $field['options'] = \App\Models\Crop::query()
+                $field['options'] = Crop::query()
                     ->where('tenant_id', $request->user()->tenant_id)
                     ->orderBy('name')
                     ->pluck('name', 'id')
@@ -300,7 +305,7 @@ abstract class MasterDataWebController extends Controller
             'farms' => [
                 'title' => 'Fazendas',
                 'singular' => 'Fazenda',
-                'model' => \App\Models\Farm::class,
+                'model' => Farm::class,
                 'columns' => ['name' => 'Nome', 'code' => 'Código', 'city' => 'Cidade', 'state' => 'UF', 'total_area_ha' => 'Área ha'],
                 'fields' => [
                     'name' => ['label' => 'Nome', 'type' => 'text'],
@@ -314,7 +319,7 @@ abstract class MasterDataWebController extends Controller
             'fields' => [
                 'title' => 'Talhões',
                 'singular' => 'Talhão',
-                'model' => \App\Models\Field::class,
+                'model' => Field::class,
                 'columns' => ['name' => 'Nome', 'code' => 'Código', 'farm_id' => 'Fazenda', 'area_ha' => 'Área ha', 'perimeter_m' => 'Perímetro m'],
                 'fields' => [
                     'farm_id' => ['label' => 'Fazenda', 'type' => 'farm'],
@@ -328,7 +333,7 @@ abstract class MasterDataWebController extends Controller
             'pastures' => [
                 'title' => 'Pastagens',
                 'singular' => 'Pastagem',
-                'model' => \App\Models\Pasture::class,
+                'model' => Pasture::class,
                 'columns' => ['name' => 'Nome', 'code' => 'Código', 'farm_id' => 'Fazenda', 'area_ha' => 'Área ha', 'perimeter_m' => 'Perímetro m'],
                 'fields' => [
                     'farm_id' => ['label' => 'Fazenda', 'type' => 'farm'],
@@ -342,7 +347,7 @@ abstract class MasterDataWebController extends Controller
             'crops' => [
                 'title' => 'Culturas',
                 'singular' => 'Cultura',
-                'model' => \App\Models\Crop::class,
+                'model' => Crop::class,
                 'columns' => ['name' => 'Nome', 'scientific_name' => 'Nome científico', 'cycle_type' => 'Ciclo', 'is_active' => 'Ativo'],
                 'fields' => [
                     'name' => ['label' => 'Nome', 'type' => 'text'],
@@ -356,7 +361,7 @@ abstract class MasterDataWebController extends Controller
             'crop-varieties' => [
                 'title' => 'Variedades',
                 'singular' => 'Variedade',
-                'model' => \App\Models\CropVariety::class,
+                'model' => CropVariety::class,
                 'columns' => ['name' => 'Nome', 'crop_id' => 'Cultura', 'cultivar_code' => 'Cultivar', 'cycle_days' => 'Ciclo dias', 'expected_yield_kg_ha' => 'Produtividade esperada kg/ha', 'is_active' => 'Ativa'],
                 'fields' => [
                     'crop_id' => ['label' => 'Cultura', 'type' => 'crop'],
@@ -371,7 +376,7 @@ abstract class MasterDataWebController extends Controller
             'seasons' => [
                 'title' => 'Safras',
                 'singular' => 'Safra',
-                'model' => \App\Models\Season::class,
+                'model' => Season::class,
                 'columns' => ['name' => 'Nome', 'farm_id' => 'Fazenda', 'starts_on' => 'Início', 'ends_on' => 'Fim', 'status' => 'Status'],
                 'fields' => [
                     'farm_id' => ['label' => 'Fazenda', 'type' => 'farm'],

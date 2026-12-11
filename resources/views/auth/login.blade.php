@@ -61,8 +61,8 @@
         </form>
 
         <div class="demo">
-            Demo local: <strong>admin@campoaberto.local</strong><br>
-            Senha: <strong>password</strong>
+            O usuário de demonstração é criado pelo seeder com
+            <strong>SEED_ADMIN_EMAIL</strong> e <strong>SEED_ADMIN_PASSWORD</strong> no <strong>.env</strong>.
         </div>
     </section>
 </main>

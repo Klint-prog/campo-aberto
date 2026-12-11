@@ -33,9 +33,9 @@ class FoundationSeeder extends Seeder
             [
                 'tenant_id' => $tenantId,
                 'name' => 'Administrador Campo Aberto',
-                'email' => 'admin@campoaberto.local',
+                'email' => DemoAdminCredentials::email(),
                 'email_verified_at' => now(),
-                'password' => Hash::make('CampoAberto@2026'),
+                'password' => Hash::make(DemoAdminCredentials::password()),
                 'remember_token' => Str::random(10),
                 'is_active' => true,
                 'created_at' => now(),

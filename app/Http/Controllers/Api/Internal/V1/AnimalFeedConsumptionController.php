@@ -17,6 +17,7 @@ class AnimalFeedConsumptionController extends Controller
     {
         abort_unless($animal->tenant_id === $request->user()->tenant_id && $animal->farm_id === $farm->id && $request->user()->canAccessFarm($farm), 404);
         $record = $this->createConsumption($request, $farm, $animal, null);
+
         return response()->json(['success' => true, 'data' => $record], 201);
     }
 
@@ -24,6 +25,7 @@ class AnimalFeedConsumptionController extends Controller
     {
         abort_unless($animalLot->tenant_id === $request->user()->tenant_id && $animalLot->farm_id === $farm->id && $request->user()->canAccessFarm($farm), 404);
         $record = $this->createConsumption($request, $farm, null, $animalLot);
+
         return response()->json(['success' => true, 'data' => $record], 201);
     }
 

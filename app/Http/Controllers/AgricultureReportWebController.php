@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Controllers\Concerns\BuildsAgricultureWebOptions;
 use App\Models\Activity;
 use App\Models\ActivityInput;
+use App\Models\Farm;
 use App\Models\Harvest;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
@@ -69,7 +70,7 @@ class AgricultureReportWebController extends Controller
 
     private function authorizedFarmIds(Request $request): array
     {
-        $query = \App\Models\Farm::query()->where('tenant_id', $request->user()->tenant_id);
+        $query = Farm::query()->where('tenant_id', $request->user()->tenant_id);
 
         if (! $request->user()->hasRole('admin')) {
             $query->whereIn('id', $request->user()->farms()->pluck('farms.id'));

@@ -18,7 +18,9 @@ class AnimalVaccinationRecord extends Model
     use SoftDeletes;
 
     public $incrementing = false;
+
     protected $keyType = 'string';
+
     protected $fillable = ['tenant_id', 'farm_id', 'animal_id', 'animal_lot_id', 'vaccinated_on', 'vaccine_name', 'vaccine_reference', 'batch_number', 'dose', 'dose_unit', 'next_due_on', 'responsible', 'notes', 'metadata', 'created_by'];
 
     protected function casts(): array
@@ -31,10 +33,25 @@ class AnimalVaccinationRecord extends Model
         static::created(fn (self $record) => $record->recordDomainEvent(LivestockDomainEvent::ANIMAL_VACCINATION_RECORDED, $record->eventPayload()));
     }
 
-    public function tenant(): BelongsTo { return $this->belongsTo(Tenant::class); }
-    public function farm(): BelongsTo { return $this->belongsTo(Farm::class); }
-    public function animal(): BelongsTo { return $this->belongsTo(Animal::class); }
-    public function lot(): BelongsTo { return $this->belongsTo(AnimalLot::class, 'animal_lot_id'); }
+    public function tenant(): BelongsTo
+    {
+        return $this->belongsTo(Tenant::class);
+    }
+
+    public function farm(): BelongsTo
+    {
+        return $this->belongsTo(Farm::class);
+    }
+
+    public function animal(): BelongsTo
+    {
+        return $this->belongsTo(Animal::class);
+    }
+
+    public function lot(): BelongsTo
+    {
+        return $this->belongsTo(AnimalLot::class, 'animal_lot_id');
+    }
 
     public function eventPayload(): array
     {

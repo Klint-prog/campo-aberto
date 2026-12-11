@@ -15,6 +15,7 @@ class AnimalLotController extends Controller
     {
         abort_unless($farm->tenant_id === $request->user()->tenant_id && $request->user()->canAccessFarm($farm), 403);
         $lots = AnimalLot::query()->withCount('animals')->where('tenant_id', $request->user()->tenant_id)->where('farm_id', $farm->id)->latest()->paginate((int) $request->integer('per_page', 20));
+
         return response()->json(['success' => true, 'data' => $lots]);
     }
 
@@ -34,6 +35,7 @@ class AnimalLotController extends Controller
             'metadata' => ['nullable', 'array'],
         ]);
         $lot = AnimalLot::create($data + ['tenant_id' => $request->user()->tenant_id, 'farm_id' => $farm->id]);
+
         return response()->json(['success' => true, 'data' => $lot], 201);
     }
 }

@@ -12,9 +12,7 @@ use RuntimeException;
 
 class WeatherService
 {
-    public function __construct(private readonly OpenMeteoClient $openMeteoClient)
-    {
-    }
+    public function __construct(private readonly OpenMeteoClient $openMeteoClient) {}
 
     public function forecastForFarm(array $scope, bool $refresh = false): array
     {

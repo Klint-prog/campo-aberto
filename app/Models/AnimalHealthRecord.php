@@ -18,7 +18,9 @@ class AnimalHealthRecord extends Model
     use SoftDeletes;
 
     public $incrementing = false;
+
     protected $keyType = 'string';
+
     protected $fillable = ['tenant_id', 'farm_id', 'animal_id', 'animal_lot_id', 'type', 'recorded_on', 'diagnosis', 'medicine_name', 'medicine_reference', 'dosage', 'dosage_unit', 'quantity_consumed', 'quantity_unit', 'withdrawal_period', 'responsible', 'notes', 'metadata', 'created_by'];
 
     protected function casts(): array
@@ -31,10 +33,25 @@ class AnimalHealthRecord extends Model
         static::created(fn (self $record) => $record->recordDomainEvent(LivestockDomainEvent::ANIMAL_TREATMENT_RECORDED, $record->eventPayload()));
     }
 
-    public function tenant(): BelongsTo { return $this->belongsTo(Tenant::class); }
-    public function farm(): BelongsTo { return $this->belongsTo(Farm::class); }
-    public function animal(): BelongsTo { return $this->belongsTo(Animal::class); }
-    public function lot(): BelongsTo { return $this->belongsTo(AnimalLot::class, 'animal_lot_id'); }
+    public function tenant(): BelongsTo
+    {
+        return $this->belongsTo(Tenant::class);
+    }
+
+    public function farm(): BelongsTo
+    {
+        return $this->belongsTo(Farm::class);
+    }
+
+    public function animal(): BelongsTo
+    {
+        return $this->belongsTo(Animal::class);
+    }
+
+    public function lot(): BelongsTo
+    {
+        return $this->belongsTo(AnimalLot::class, 'animal_lot_id');
+    }
 
     public function eventPayload(): array
     {

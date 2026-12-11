@@ -32,6 +32,7 @@ use App\Http\Controllers\SeasonWebController;
 use App\Http\Controllers\StockMovementWebController;
 use App\Http\Controllers\UnderConstructionController;
 use App\Http\Controllers\UserController;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -132,7 +133,7 @@ Route::middleware(['auth', 'tenant.scope'])->group(function (): void {
     Route::resource('finance/transactions', FinancialTransactionWebController::class)->only(['index', 'create', 'store'])->names('finance.transactions');
     Route::redirect('/finance', '/finance/transactions')->name('finance.index');
 
-    Route::get('/reports', fn (Illuminate\Http\Request $request) => app(OperationalModuleController::class)->index($request, 'reports'))->name('reports.index');
+    Route::get('/reports', fn (Request $request) => app(OperationalModuleController::class)->index($request, 'reports'))->name('reports.index');
 
     Route::get('/users', [UserController::class, 'index'])->name('users.index');
     Route::get('/users/create', [UserController::class, 'create'])->name('users.create');

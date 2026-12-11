@@ -37,7 +37,7 @@ class Phase09ProductionSecurityTest extends TestCase
             'X-Content-Type-Options' => 'nosniff',
         ]);
 
-        $middleware = new SecurityHeaders();
+        $middleware = new SecurityHeaders;
         $request = Request::create('/probe', 'GET');
 
         $response = $middleware->handle($request, fn () => new Response('ok'));

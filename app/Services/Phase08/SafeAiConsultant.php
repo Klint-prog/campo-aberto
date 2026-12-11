@@ -27,9 +27,7 @@ class SafeAiConsultant
         'Consulte o responsável técnico antes de decisões agronômicas, veterinárias, contábeis ou operacionais críticas.',
     ];
 
-    public function __construct(private readonly AuditLogger $auditLogger)
-    {
-    }
+    public function __construct(private readonly AuditLogger $auditLogger) {}
 
     public function consult(array $scope, string $useCase, string $question, array $context, Request $request): AiRecommendation
     {

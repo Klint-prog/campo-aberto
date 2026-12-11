@@ -2,6 +2,4 @@
 
 namespace App\Http\Requests;
 
-class UpdateActivityWebRequest extends StoreActivityWebRequest
-{
-}
+class UpdateActivityWebRequest extends StoreActivityWebRequest {}

@@ -17,7 +17,9 @@ class MaintenanceRecord extends Model
     use SoftDeletes;
 
     public $incrementing = false;
+
     protected $keyType = 'string';
+
     protected $fillable = ['tenant_id', 'farm_id', 'machine_id', 'type', 'status', 'scheduled_on', 'performed_on', 'description', 'hour_meter', 'odometer_km', 'cost', 'supplier', 'metadata', 'created_by'];
 
     protected function casts(): array
@@ -34,9 +36,20 @@ class MaintenanceRecord extends Model
         });
     }
 
-    public function tenant(): BelongsTo { return $this->belongsTo(Tenant::class); }
-    public function farm(): BelongsTo { return $this->belongsTo(Farm::class); }
-    public function machine(): BelongsTo { return $this->belongsTo(Machine::class); }
+    public function tenant(): BelongsTo
+    {
+        return $this->belongsTo(Tenant::class);
+    }
+
+    public function farm(): BelongsTo
+    {
+        return $this->belongsTo(Farm::class);
+    }
+
+    public function machine(): BelongsTo
+    {
+        return $this->belongsTo(Machine::class);
+    }
 
     public function eventPayload(): array
     {
