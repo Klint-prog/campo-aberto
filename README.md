@@ -93,27 +93,14 @@ Copie o arquivo de ambiente de exemplo:
 cp .env.example .env
 ```
 
-Confira se as variáveis principais estão semelhantes a estas:
+Defina os segredos no `.env`, que não deve ser versionado. O `.env.example` só lista os nomes das variáveis. Preencha pelo menos:
 
-```env
-APP_NAME="Campo Aberto"
-APP_ENV=local
-APP_DEBUG=true
-APP_URL=http://localhost:8088
+* `APP_KEY`, gerada com `php artisan key:generate`
+* `DB_DATABASE`, `DB_USERNAME` e `DB_PASSWORD`
+* `REDIS_PASSWORD`, quando o Redis exigir senha
+* `SEED_ADMIN_EMAIL` e `SEED_ADMIN_PASSWORD`, lidas pelos seeders para criar o usuário de demonstração
 
-DB_CONNECTION=pgsql
-DB_HOST=postgres
-DB_PORT=5432
-DB_DATABASE=campo_aberto
-DB_USERNAME=campo_aberto
-DB_PASSWORD=campo_aberto
-
-REDIS_HOST=redis
-REDIS_PASSWORD=null
-REDIS_PORT=6379
-```
-
-Se o projeto estiver rodando via Docker Compose, o `DB_HOST` deve apontar para o nome do serviço PostgreSQL definido no `docker-compose.yml`, normalmente `postgres`.
+Se o projeto estiver rodando via Docker Compose, o `DB_HOST` deve apontar para o nome do serviço PostgreSQL definido no `docker-compose.yml`, normalmente `postgres`. Use no `.env` o mesmo usuário e a mesma senha configurados nesse serviço.
 
 ---
 
@@ -145,16 +132,20 @@ http://localhost:8088/login
 
 ---
 
-## Usuário padrão de teste
+## Usuário de demonstração
 
-Após rodar os seeders, a plataforma deve disponibilizar um usuário administrativo de demonstração.
+O seeder só cria o usuário administrativo se `SEED_ADMIN_EMAIL` e `SEED_ADMIN_PASSWORD` estiverem definidos no ambiente. Não existe senha padrão publicada no repositório.
 
-```text
-E-mail: admin@campoaberto.local
-Senha: password
+No `.env` local, antes de `php artisan db:seed` ou `migrate:fresh --seed`:
+
+```env
+SEED_ADMIN_EMAIL=admin@campoaberto.local
+SEED_ADMIN_PASSWORD=
 ```
 
-Caso o login não funcione, rode novamente:
+Escolha o valor de `SEED_ADMIN_PASSWORD` só para esse ambiente. O endereço `.local` acima é o identificador de demonstração esperado pela aplicação; troque os dois se for usar outra conta. Não reutilize essa senha em produção.
+
+Caso o login não funcione, confira essas variáveis e rode novamente:
 
 ```bash
 docker compose exec php php artisan migrate:fresh --seed

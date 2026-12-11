@@ -17,8 +17,7 @@ class ReportController extends Controller
         private readonly AccessScope $accessScope,
         private readonly AuditLogger $auditLogger,
         private readonly ReportCatalog $catalog,
-    ) {
-    }
+    ) {}
 
     public function index(): JsonResponse
     {

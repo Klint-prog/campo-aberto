@@ -13,8 +13,7 @@ class DashboardController extends Controller
     public function __construct(
         private readonly AccessScope $accessScope,
         private readonly DashboardService $dashboards,
-    ) {
-    }
+    ) {}
 
     public function index(): JsonResponse
     {

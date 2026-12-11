@@ -20,10 +20,13 @@ class Animal extends Model
     use SoftDeletes;
 
     public const STATUS_ACTIVE = 'active';
+
     public const STATUS_SOLD = 'sold';
+
     public const STATUS_DEAD = 'dead';
 
     public $incrementing = false;
+
     protected $keyType = 'string';
 
     protected $fillable = ['tenant_id', 'farm_id', 'animal_lot_id', 'internal_code', 'ear_tag', 'rfid', 'name', 'species', 'breed', 'sex', 'birth_date', 'status', 'birth_weight_kg', 'acquired_on', 'purchase_price', 'purchase_document', 'origin', 'sold_on', 'sale_price', 'sale_document', 'died_on', 'death_cause', 'metadata', 'created_by', 'updated_by'];
@@ -33,14 +36,45 @@ class Animal extends Model
         return ['birth_date' => 'date', 'birth_weight_kg' => 'decimal:3', 'acquired_on' => 'date', 'purchase_price' => 'decimal:2', 'sold_on' => 'date', 'sale_price' => 'decimal:2', 'died_on' => 'date', 'metadata' => 'array'];
     }
 
-    public function tenant(): BelongsTo { return $this->belongsTo(Tenant::class); }
-    public function farm(): BelongsTo { return $this->belongsTo(Farm::class); }
-    public function lot(): BelongsTo { return $this->belongsTo(AnimalLot::class, 'animal_lot_id'); }
-    public function weightRecords(): HasMany { return $this->hasMany(AnimalWeightRecord::class); }
-    public function healthRecords(): HasMany { return $this->hasMany(AnimalHealthRecord::class); }
-    public function vaccinationRecords(): HasMany { return $this->hasMany(AnimalVaccinationRecord::class); }
-    public function movements(): HasMany { return $this->hasMany(AnimalMovement::class); }
-    public function feedConsumptions(): HasMany { return $this->hasMany(AnimalFeedConsumption::class); }
+    public function tenant(): BelongsTo
+    {
+        return $this->belongsTo(Tenant::class);
+    }
+
+    public function farm(): BelongsTo
+    {
+        return $this->belongsTo(Farm::class);
+    }
+
+    public function lot(): BelongsTo
+    {
+        return $this->belongsTo(AnimalLot::class, 'animal_lot_id');
+    }
+
+    public function weightRecords(): HasMany
+    {
+        return $this->hasMany(AnimalWeightRecord::class);
+    }
+
+    public function healthRecords(): HasMany
+    {
+        return $this->hasMany(AnimalHealthRecord::class);
+    }
+
+    public function vaccinationRecords(): HasMany
+    {
+        return $this->hasMany(AnimalVaccinationRecord::class);
+    }
+
+    public function movements(): HasMany
+    {
+        return $this->hasMany(AnimalMovement::class);
+    }
+
+    public function feedConsumptions(): HasMany
+    {
+        return $this->hasMany(AnimalFeedConsumption::class);
+    }
 
     public function sell(float|string $amount, ?string $document = null, ?string $counterparty = null, ?Carbon $soldOn = null): AnimalMovement
     {

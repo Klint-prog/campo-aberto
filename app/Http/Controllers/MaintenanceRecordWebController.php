@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\MaintenanceRecord;
 use App\Models\Machine;
+use App\Models\MaintenanceRecord;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;

@@ -121,6 +121,7 @@ class FinancialTransactionWebController extends Controller
         if (! $request->user()->hasRole('admin')) {
             $query->whereIn('id', $request->user()->farms()->pluck('farms.id'));
         }
+
         return $query->orderBy('name')->pluck('name', 'id')->all();
     }
 }

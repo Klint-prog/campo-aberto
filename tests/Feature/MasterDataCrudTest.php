@@ -14,6 +14,7 @@ class MasterDataCrudTest extends TestCase
     use RefreshDatabase;
 
     private User $user;
+
     private Farm $farm;
 
     protected function setUp(): void

@@ -35,9 +35,9 @@ class DatabaseSeeder extends Seeder
         DB::table('users')->updateOrInsert(['id' => $adminUserId], [
             'tenant_id' => $tenantId,
             'name' => 'Administrador',
-            'email' => 'admin@campoaberto.local',
+            'email' => DemoAdminCredentials::email(),
             'email_verified_at' => $now,
-            'password' => Hash::make('password'),
+            'password' => Hash::make(DemoAdminCredentials::password()),
             'remember_token' => null,
             'is_active' => true,
             'created_at' => $now,

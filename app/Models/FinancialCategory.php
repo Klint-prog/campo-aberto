@@ -16,7 +16,9 @@ class FinancialCategory extends Model
     use SoftDeletes;
 
     public $incrementing = false;
+
     protected $keyType = 'string';
+
     protected $fillable = ['tenant_id', 'name', 'type', 'is_active', 'metadata'];
 
     protected function casts(): array
@@ -24,6 +26,13 @@ class FinancialCategory extends Model
         return ['is_active' => 'boolean', 'metadata' => 'array'];
     }
 
-    public function tenant(): BelongsTo { return $this->belongsTo(Tenant::class); }
-    public function transactions(): HasMany { return $this->hasMany(FinancialTransaction::class); }
+    public function tenant(): BelongsTo
+    {
+        return $this->belongsTo(Tenant::class);
+    }
+
+    public function transactions(): HasMany
+    {
+        return $this->hasMany(FinancialTransaction::class);
+    }
 }

@@ -18,7 +18,9 @@ class AnimalWeightRecord extends Model
     use SoftDeletes;
 
     public $incrementing = false;
+
     protected $keyType = 'string';
+
     protected $fillable = ['tenant_id', 'farm_id', 'animal_id', 'weighed_on', 'weight_kg', 'average_daily_gain_kg', 'notes', 'metadata', 'created_by'];
 
     protected function casts(): array
@@ -31,9 +33,20 @@ class AnimalWeightRecord extends Model
         static::created(fn (self $record) => $record->recordDomainEvent(LivestockDomainEvent::ANIMAL_WEIGHT_RECORDED, $record->eventPayload()));
     }
 
-    public function tenant(): BelongsTo { return $this->belongsTo(Tenant::class); }
-    public function farm(): BelongsTo { return $this->belongsTo(Farm::class); }
-    public function animal(): BelongsTo { return $this->belongsTo(Animal::class); }
+    public function tenant(): BelongsTo
+    {
+        return $this->belongsTo(Tenant::class);
+    }
+
+    public function farm(): BelongsTo
+    {
+        return $this->belongsTo(Farm::class);
+    }
+
+    public function animal(): BelongsTo
+    {
+        return $this->belongsTo(Animal::class);
+    }
 
     public function eventPayload(): array
     {

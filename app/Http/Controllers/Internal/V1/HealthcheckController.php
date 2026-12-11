@@ -32,6 +32,7 @@ class HealthcheckController extends Controller
     {
         try {
             DB::select('select 1');
+
             return true;
         } catch (\Throwable) {
             return false;
@@ -42,6 +43,7 @@ class HealthcheckController extends Controller
     {
         try {
             Cache::put('healthcheck:last_seen_at', now()->toISOString(), 30);
+
             return Cache::has('healthcheck:last_seen_at');
         } catch (\Throwable) {
             return false;
@@ -54,6 +56,7 @@ class HealthcheckController extends Controller
             $path = 'healthcheck/.probe';
             Storage::disk('local')->put($path, now()->toISOString());
             Storage::disk('local')->delete($path);
+
             return true;
         } catch (\Throwable) {
             return false;

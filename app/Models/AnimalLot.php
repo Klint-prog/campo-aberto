@@ -16,6 +16,7 @@ class AnimalLot extends Model
     use SoftDeletes;
 
     public $incrementing = false;
+
     protected $keyType = 'string';
 
     protected $fillable = [
@@ -27,11 +28,38 @@ class AnimalLot extends Model
         return ['started_on' => 'date', 'closed_on' => 'date', 'metadata' => 'array'];
     }
 
-    public function tenant(): BelongsTo { return $this->belongsTo(Tenant::class); }
-    public function farm(): BelongsTo { return $this->belongsTo(Farm::class); }
-    public function pasture(): BelongsTo { return $this->belongsTo(Pasture::class); }
-    public function animals(): HasMany { return $this->hasMany(Animal::class); }
-    public function healthRecords(): HasMany { return $this->hasMany(AnimalHealthRecord::class); }
-    public function vaccinationRecords(): HasMany { return $this->hasMany(AnimalVaccinationRecord::class); }
-    public function feedConsumptions(): HasMany { return $this->hasMany(AnimalFeedConsumption::class); }
+    public function tenant(): BelongsTo
+    {
+        return $this->belongsTo(Tenant::class);
+    }
+
+    public function farm(): BelongsTo
+    {
+        return $this->belongsTo(Farm::class);
+    }
+
+    public function pasture(): BelongsTo
+    {
+        return $this->belongsTo(Pasture::class);
+    }
+
+    public function animals(): HasMany
+    {
+        return $this->hasMany(Animal::class);
+    }
+
+    public function healthRecords(): HasMany
+    {
+        return $this->hasMany(AnimalHealthRecord::class);
+    }
+
+    public function vaccinationRecords(): HasMany
+    {
+        return $this->hasMany(AnimalVaccinationRecord::class);
+    }
+
+    public function feedConsumptions(): HasMany
+    {
+        return $this->hasMany(AnimalFeedConsumption::class);
+    }
 }

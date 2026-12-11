@@ -4,6 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\OperationalCrudRequest;
 use App\Models\Farm;
+use App\Models\FinancialAccount;
+use App\Models\FinancialCategory;
+use App\Models\InventoryItem;
+use App\Models\Machine;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
@@ -258,7 +262,7 @@ abstract class OperationalCrudWebController extends Controller
             'inventory' => [
                 'title' => 'Estoque',
                 'singular' => 'Item de estoque',
-                'model' => \App\Models\InventoryItem::class,
+                'model' => InventoryItem::class,
                 'columns' => ['name' => 'Nome', 'sku' => 'SKU', 'farm_id' => 'Fazenda', 'type' => 'Tipo', 'unit' => 'Unidade', 'current_quantity' => 'Saldo', 'minimum_quantity' => 'Mínimo', 'is_active' => 'Ativo'],
                 'fields' => [
                     'farm_id' => ['label' => 'Fazenda', 'type' => 'farm'],
@@ -279,7 +283,7 @@ abstract class OperationalCrudWebController extends Controller
             'machines' => [
                 'title' => 'Máquinas e equipamentos',
                 'singular' => 'Máquina',
-                'model' => \App\Models\Machine::class,
+                'model' => Machine::class,
                 'columns' => ['name' => 'Nome', 'code' => 'Código', 'farm_id' => 'Fazenda', 'type' => 'Tipo', 'brand' => 'Marca', 'model' => 'Modelo', 'operational_status' => 'Status'],
                 'fields' => [
                     'farm_id' => ['label' => 'Fazenda', 'type' => 'farm'],
@@ -299,7 +303,7 @@ abstract class OperationalCrudWebController extends Controller
             'finance.accounts' => [
                 'title' => 'Contas financeiras',
                 'singular' => 'Conta financeira',
-                'model' => \App\Models\FinancialAccount::class,
+                'model' => FinancialAccount::class,
                 'columns' => ['name' => 'Nome', 'farm_id' => 'Fazenda', 'type' => 'Tipo', 'opening_balance' => 'Saldo inicial', 'is_active' => 'Ativa'],
                 'fields' => ['farm_id' => ['label' => 'Fazenda', 'type' => 'farm'], 'name' => ['label' => 'Nome', 'type' => 'text'], 'type' => ['label' => 'Tipo', 'type' => 'select', 'options' => ['cash' => 'Caixa', 'bank' => 'Banco', 'credit' => 'Crédito', 'other' => 'Outra']], 'opening_balance' => ['label' => 'Saldo inicial', 'type' => 'number', 'step' => '0.01'], 'is_active' => ['label' => 'Ativa', 'type' => 'checkbox']],
                 'rules' => ['farm_id' => ['nullable', 'uuid', 'exists:farms,id'], 'name' => ['required', 'string', 'max:160'], 'type' => ['required', 'string', 'max:60'], 'opening_balance' => ['nullable', 'numeric'], 'is_active' => ['nullable', 'boolean']],
@@ -307,7 +311,7 @@ abstract class OperationalCrudWebController extends Controller
             'finance.categories' => [
                 'title' => 'Categorias financeiras',
                 'singular' => 'Categoria financeira',
-                'model' => \App\Models\FinancialCategory::class,
+                'model' => FinancialCategory::class,
                 'columns' => ['name' => 'Nome', 'type' => 'Tipo', 'is_active' => 'Ativa'],
                 'fields' => ['name' => ['label' => 'Nome', 'type' => 'text'], 'type' => ['label' => 'Tipo', 'type' => 'select', 'options' => ['revenue' => 'Receita', 'expense' => 'Despesa']], 'is_active' => ['label' => 'Ativa', 'type' => 'checkbox']],
                 'rules' => ['name' => ['required', 'string', 'max:160'], 'type' => ['required', 'string', 'in:revenue,expense'], 'is_active' => ['nullable', 'boolean']],

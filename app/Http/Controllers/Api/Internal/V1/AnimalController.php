@@ -16,6 +16,7 @@ class AnimalController extends Controller
     {
         abort_unless($farm->tenant_id === $request->user()->tenant_id && $request->user()->canAccessFarm($farm), 403);
         $animals = Animal::query()->with('lot')->where('tenant_id', $request->user()->tenant_id)->where('farm_id', $farm->id)->latest()->paginate((int) $request->integer('per_page', 20));
+
         return response()->json(['success' => true, 'data' => $animals]);
     }
 
@@ -28,6 +29,7 @@ class AnimalController extends Controller
             $animal->movements()->create(['tenant_id' => $animal->tenant_id, 'farm_id' => $animal->farm_id, 'to_animal_lot_id' => $animal->animal_lot_id, 'type' => AnimalMovement::TYPE_PURCHASE, 'moved_on' => $animal->acquired_on ?? now()->toDateString(), 'amount' => $animal->purchase_price, 'document' => $animal->purchase_document, 'counterparty' => $animal->origin, 'created_by' => $request->user()->id]);
             $animal->recordDomainEvent(LivestockDomainEvent::ANIMAL_PURCHASED, $animal->eventPayload(['purchase_price' => $animal->purchase_price, 'document' => $animal->purchase_document, 'origin' => $animal->origin]));
         }
+
         return response()->json(['success' => true, 'data' => $animal->load('lot')], 201);
     }
 
@@ -36,6 +38,7 @@ class AnimalController extends Controller
         abort_unless($animal->tenant_id === $request->user()->tenant_id && $animal->farm_id === $farm->id && $request->user()->canAccessFarm($farm), 404);
         $data = $request->validate(['sale_price' => ['required', 'numeric', 'min:0'], 'sale_document' => ['nullable', 'string'], 'counterparty' => ['nullable', 'string']]);
         $animal->sell($data['sale_price'], $data['sale_document'] ?? null, $data['counterparty'] ?? null);
+
         return response()->json(['success' => true, 'data' => $animal->fresh('movements')]);
     }
 
@@ -44,6 +47,7 @@ class AnimalController extends Controller
         abort_unless($animal->tenant_id === $request->user()->tenant_id && $animal->farm_id === $farm->id && $request->user()->canAccessFarm($farm), 404);
         $data = $request->validate(['death_cause' => ['nullable', 'string']]);
         $animal->die($data['death_cause'] ?? null);
+
         return response()->json(['success' => true, 'data' => $animal->fresh()]);
     }
 }

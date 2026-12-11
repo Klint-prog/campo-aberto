@@ -18,8 +18,7 @@ class AiConsultationController extends Controller
         private readonly AccessScope $accessScope,
         private readonly SafeAiConsultant $consultant,
         private readonly AuditLogger $auditLogger,
-    ) {
-    }
+    ) {}
 
     public function store(Request $request): JsonResponse
     {

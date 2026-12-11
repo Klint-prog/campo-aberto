@@ -27,7 +27,7 @@ class OfflineMapModeTest extends TestCase
             ->assertSee('Online')
             ->assertSee('Offline')
             ->assertSee('Fonte do mapa')
-            ->assertSee('Status offline')
+            ->assertSee('Verificando pacote offline')
             ->assertSee('Dashboard')
             ->assertSee('Fazendas')
             ->assertSee('Mapas')

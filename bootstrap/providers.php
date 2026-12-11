@@ -1,6 +1,9 @@
 <?php
 
+use App\Providers\AppServiceProvider;
+use App\Providers\Phase09ProductionServiceProvider;
+
 return [
-    App\Providers\AppServiceProvider::class,
-    App\Providers\Phase09ProductionServiceProvider::class,
+    AppServiceProvider::class,
+    Phase09ProductionServiceProvider::class,
 ];

@@ -34,7 +34,7 @@ return new class extends Migration
 
     private function dropForeignKeysForColumn(string $table, string $column): void
     {
-        $constraints = DB::select(<<<SQL
+        $constraints = DB::select(<<<'SQL'
             SELECT tc.constraint_name
             FROM information_schema.table_constraints tc
             JOIN information_schema.key_column_usage kcu

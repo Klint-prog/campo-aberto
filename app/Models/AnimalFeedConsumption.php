@@ -16,7 +16,9 @@ class AnimalFeedConsumption extends Model
     use RecordsDomainEvents;
 
     public $incrementing = false;
+
     protected $keyType = 'string';
+
     protected $fillable = ['tenant_id', 'farm_id', 'animal_id', 'animal_lot_id', 'feed_stock_id', 'consumed_on', 'feed_name', 'quantity', 'unit', 'unit_cost', 'total_cost', 'notes', 'metadata', 'created_by'];
 
     protected function casts(): array
@@ -29,10 +31,25 @@ class AnimalFeedConsumption extends Model
         static::created(fn (self $consumption) => $consumption->recordDomainEvent(LivestockDomainEvent::ANIMAL_FEED_CONSUMED, $consumption->eventPayload()));
     }
 
-    public function tenant(): BelongsTo { return $this->belongsTo(Tenant::class); }
-    public function farm(): BelongsTo { return $this->belongsTo(Farm::class); }
-    public function animal(): BelongsTo { return $this->belongsTo(Animal::class); }
-    public function lot(): BelongsTo { return $this->belongsTo(AnimalLot::class, 'animal_lot_id'); }
+    public function tenant(): BelongsTo
+    {
+        return $this->belongsTo(Tenant::class);
+    }
+
+    public function farm(): BelongsTo
+    {
+        return $this->belongsTo(Farm::class);
+    }
+
+    public function animal(): BelongsTo
+    {
+        return $this->belongsTo(Animal::class);
+    }
+
+    public function lot(): BelongsTo
+    {
+        return $this->belongsTo(AnimalLot::class, 'animal_lot_id');
+    }
 
     public function eventPayload(): array
     {

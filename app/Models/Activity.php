@@ -19,7 +19,9 @@ class Activity extends Model
     use SoftDeletes;
 
     public const STATUS_PLANNED = 'planned';
+
     public const STATUS_COMPLETED = 'completed';
+
     public const STATUS_CANCELLED = 'cancelled';
 
     public $incrementing = false;
