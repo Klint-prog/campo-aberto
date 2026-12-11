@@ -16,7 +16,7 @@ Isso significa que qualquer uso, modificação ou distribuição deve respeitar 
 
 ## Stack principal
 
-* Laravel 11+
+* Laravel 12+
 * PHP 8.3+
 * PostgreSQL 16+
 * PostGIS
