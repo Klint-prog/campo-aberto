@@ -98,7 +98,7 @@ Defina os segredos no `.env`, que não deve ser versionado. O `.env.example` só
 * `APP_KEY`, gerada com `php artisan key:generate`
 * `DB_DATABASE`, `DB_USERNAME` e `DB_PASSWORD`
 * `REDIS_PASSWORD`, quando o Redis exigir senha
-* `SEED_ADMIN_EMAIL` e `SEED_ADMIN_PASSWORD`, lidas pelos seeders para criar o usuário de demonstração
+* `SEED_ADMIN_EMAIL` e `SEED_ADMIN_PASSWORD`, lidas pela configuração `config/seeding.php` e usadas pelos seeders para criar o usuário de demonstração. Se rodar `php artisan config:cache`, faça isso depois de preencher o `.env`; com a configuração em cache, o Laravel não relê o `.env`
 
 Se o projeto estiver rodando via Docker Compose, o `DB_HOST` deve apontar para o nome do serviço PostgreSQL definido no `docker-compose.yml`, normalmente `postgres`. Use no `.env` o mesmo usuário e a mesma senha configurados nesse serviço.
 
@@ -134,7 +134,7 @@ http://localhost:8088/login
 
 ## Usuário de demonstração
 
-O seeder só cria o usuário administrativo se `SEED_ADMIN_EMAIL` e `SEED_ADMIN_PASSWORD` estiverem definidos no ambiente. Não existe senha padrão publicada no repositório.
+O seeder só cria o usuário administrativo se `SEED_ADMIN_EMAIL` e `SEED_ADMIN_PASSWORD` estiverem definidos no ambiente. Esses valores entram por `config/seeding.php`, então continuam disponíveis depois de `php artisan config:cache`. Não existe senha padrão publicada no repositório.
 
 No `.env` local, antes de `php artisan db:seed` ou `migrate:fresh --seed`:
 

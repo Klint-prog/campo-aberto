@@ -8,7 +8,7 @@ class DemoAdminCredentials
 {
     public static function email(): string
     {
-        $email = env('SEED_ADMIN_EMAIL', 'admin@campoaberto.local');
+        $email = config('seeding.admin_email');
 
         if (! is_string($email) || trim($email) === '') {
             throw new RuntimeException('Defina SEED_ADMIN_EMAIL antes de executar os seeders.');
@@ -19,7 +19,7 @@ class DemoAdminCredentials
 
     public static function password(): string
     {
-        $password = env('SEED_ADMIN_PASSWORD');
+        $password = config('seeding.admin_password');
 
         if (! is_string($password) || $password === '') {
             throw new RuntimeException('Defina SEED_ADMIN_PASSWORD no .env antes de executar os seeders.');
